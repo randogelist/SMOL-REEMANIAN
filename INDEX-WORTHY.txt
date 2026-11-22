@@ -31,18 +31,25 @@ TARGET REPOSITORY MATERIAL
   tools/verify_snapshot.py: independent nested-package and source verifier
   .github/workflows/import-verified-snapshot.yml: exact artifact import/reconstruction gate
 
-TARGET-SIDE EXECUTION STATUS
-  run: 45065114970
-  attempts: 2
-  result: FAIL BEFORE RUNNER ASSIGNMENT
-  steps: null
+INDEPENDENT NON-LEAN CHECK
+  result: PASS
+  files: 168
+  stage counts: 108,56,4
+  package SHA-256: 90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a
+  tamper rejection: PASS
+  interpretation: transport integrity only, not a replacement kernel proof
+
+TARGET-SIDE EXTERNAL EXECUTION
+  run 45065114970, attempts 1 and 2: no runner; steps=null
+  run 45065461952: no runner; steps=null
+  run 45065579979 on ubuntu-latest: no runner; steps=null
   checkout/download/verification commands executed: none
-  interpretation: external infrastructure obstruction, not package rejection
+  interpretation: external runner-allocation obstruction, not package rejection
 
 SCOPE BOUNDARY
   This repository preserves verified provenance and a fail-closed import gate.
   It does not execute Lean locally, erase theorem premises, or create a new proof.
-  TARGET_SNAPSHOT_VERIFICATION=UNVERIFIED
+  TARGET_SNAPSHOT_VERIFICATION=UNVERIFIED_BY_TARGET_CI
   WITNESS_ADMISSION=OPEN
   RH_PROVED=false
 
