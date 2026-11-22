@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   verify-import:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - name: Check out exact target revision
