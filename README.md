@@ -38,4 +38,4 @@ WITNESS_ADMISSION=OPEN
 RH_PROVED=false
 ```
 
-`verified/lean-cutout.smoll3` is the exact package emitted by the successful source-cutout run. The workflow compiles the pinned native C11 verifiers, checks the package SHA-256, reconstructs all source files, checks the complete path inventory, and rejects tampering. It does not execute Lean locally.
+`verified/lean-cutout.smoll3.xz` is a deterministic compressed transport of the exact package emitted by the successful native C source-cutout run. The repository workflow checks both compressed and uncompressed SHA-256 values, independently verifies the nested package framing and every source digest, reconstructs all 168 sources, checks the complete path inventory, and rejects tampering. It does not execute Lean or Lake.
