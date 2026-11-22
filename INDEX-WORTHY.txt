@@ -1,4 +1,4 @@
-SMOL-REEMANIAN — VERIFIED COMPACT SNAPSHOT REGISTER
+SMOL-REEMANIAN — VERIFIED SOURCE-PROVENANCE REGISTER
 
 SOURCE OF TRUTH
   repository: randogelist/Smoll-Reemanian
@@ -16,21 +16,35 @@ EXTERNAL LEAN EVIDENCE
   witness admission: OPEN
   RH proved: false
 
-NATIVE SOURCE PACKAGE
+NATIVE SOURCE CUTOUT
   run: 45016846792
   artifact: 14752281135
   artifact SHA-256: 797695178bd81f1eb8e98c311e45d9337e6a80f2d230d8397f38fbaf9c2bd8aa
-  package: verified/lean-cutout.smoll3.xz
-  compressed SHA-256: 91e9c1fbe132686c905e5b20f9c837c84766c1b97e44918ba275b788659d2605
-  restored package SHA-256: 90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a
+  package SHA-256: 90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a
   source files: 168
   stages: 108 spectral/foundation; 56 project/root; 4 audit/admission
 
+TARGET REPOSITORY MATERIAL
+  PROVENANCE.json: exact source/run/artifact/toolchain identities
+  verified/original-paths.txt: complete sorted 168-source inventory
+  verified/lean-cutout.sha256: expected package digest
+  tools/verify_snapshot.py: independent nested-package and source verifier
+  .github/workflows/import-verified-snapshot.yml: exact artifact import/reconstruction gate
+
+TARGET-SIDE EXECUTION STATUS
+  run: 45065114970
+  attempts: 2
+  result: FAIL BEFORE RUNNER ASSIGNMENT
+  steps: null
+  checkout/download/verification commands executed: none
+  interpretation: external infrastructure obstruction, not package rejection
+
 SCOPE BOUNDARY
-  The package preserves source bytes and provenance.
-  The independent verifier checks framing, ordering, path partition,
-  SHA-256 digests, source counts, reconstruction, and tamper rejection.
-  It does not execute Lean and does not create a new mathematical proof.
+  This repository preserves verified provenance and a fail-closed import gate.
+  It does not execute Lean locally, erase theorem premises, or create a new proof.
+  TARGET_SNAPSHOT_VERIFICATION=UNVERIFIED
+  WITNESS_ADMISSION=OPEN
+  RH_PROVED=false
 
 OPEN MATHEMATICAL INPUTS
   explicit RegularizedPrimeSphereBoundThree constant;
