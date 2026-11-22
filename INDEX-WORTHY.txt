@@ -1,0 +1,39 @@
+SMOL-REEMANIAN — VERIFIED COMPACT SNAPSHOT REGISTER
+
+SOURCE OF TRUTH
+  repository: randogelist/Smoll-Reemanian
+  commit: d8004021983f45e22c4f1cc45e0bee8e8e665780
+  tree: 10c1c769bf4f8cfc9d010fdfeb683b89616e1b52
+
+EXTERNAL LEAN EVIDENCE
+  run: 45016846802
+  artifact: 14752268047
+  artifact SHA-256: fcc57c458bdfbe750f28289092d3ebd262fe4d22ca592807edfa78fc1d435a4e
+  source inventory: 164 modules
+  foundation: PASS, 108 reused
+  support: PASS, 9 compiled + 155 reused
+  strong theorem audit: PASS, 53 targets, standard-only axioms
+  witness admission: OPEN
+  RH proved: false
+
+NATIVE SOURCE PACKAGE
+  run: 45016846792
+  artifact: 14752281135
+  artifact SHA-256: 797695178bd81f1eb8e98c311e45d9337e6a80f2d230d8397f38fbaf9c2bd8aa
+  package: verified/lean-cutout.smoll3.xz
+  compressed SHA-256: 91e9c1fbe132686c905e5b20f9c837c84766c1b97e44918ba275b788659d2605
+  restored package SHA-256: 90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a
+  source files: 168
+  stages: 108 spectral/foundation; 56 project/root; 4 audit/admission
+
+SCOPE BOUNDARY
+  The package preserves source bytes and provenance.
+  The independent verifier checks framing, ordering, path partition,
+  SHA-256 digests, source counts, reconstruction, and tamper rejection.
+  It does not execute Lean and does not create a new mathematical proof.
+
+OPEN MATHEMATICAL INPUTS
+  explicit RegularizedPrimeSphereBoundThree constant;
+  effective finite center/theta transport remainder;
+  uniform cofinal certificate generator;
+  argument-free accepted native RH witness.
