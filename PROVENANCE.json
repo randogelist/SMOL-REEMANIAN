@@ -1,0 +1,38 @@
+{
+  "schema": "smol-reemanian-verified-snapshot-v1",
+  "source": {
+    "repository": "randogelist/Smoll-Reemanian",
+    "commit": "d8004021983f45e22c4f1cc45e0bee8e8e665780",
+    "tree": "10c1c769bf4f8cfc9d010fdfeb683b89616e1b52"
+  },
+  "lean_verification": {
+    "run_id": 45016846802,
+    "artifact_id": 14752268047,
+    "artifact_sha256": "fcc57c458bdfbe750f28289092d3ebd262fe4d22ca592807edfa78fc1d435a4e",
+    "source_inventory_modules": 164,
+    "foundation_reused": 108,
+    "support_compiled": 9,
+    "support_reused": 155,
+    "strong_theorem_targets": 53,
+    "standard_only_axioms": true,
+    "witness_admission": "OPEN",
+    "rh_proved": false
+  },
+  "native_cutout": {
+    "run_id": 45016846792,
+    "artifact_id": 14752281135,
+    "artifact_sha256": "797695178bd81f1eb8e98c311e45d9337e6a80f2d230d8397f38fbaf9c2bd8aa",
+    "package_sha256": "90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a",
+    "compressed_package": "verified/lean-cutout.smoll3.xz",
+    "compressed_package_sha256": "91e9c1fbe132686c905e5b20f9c837c84766c1b97e44918ba275b788659d2605",
+    "source_files": 168,
+    "stage_counts": [108, 56, 4],
+    "result": "SMOLL_NATIVE_LEAN_CUTOUT=PASS"
+  },
+  "toolchain": {
+    "lean": "leanprover/lean4:v4.33.0",
+    "lean_commit": "d8b18978322de05a8f3dba51ef03cf5461676c17",
+    "lean_binary_sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d"
+  }
+}
