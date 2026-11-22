@@ -1,17 +1,18 @@
 # SMOL-REEMANIAN
 
-Compact, provenance-pinned transport of the most advanced externally verified `Smoll-Reemanian` source snapshot.
+Compact, provenance-pinned access point for the most advanced **externally verified** `Smoll-Reemanian` source state.
 
-## Imported verification head
+## Imported source of truth
 
 - Source repository: `randogelist/Smoll-Reemanian`
 - Source commit: `d8004021983f45e22c4f1cc45e0bee8e8e665780`
+- Source tree: `10c1c769bf4f8cfc9d010fdfeb683b89616e1b52`
 - External Lean run: `45016846802`
 - Native source-cutout run: `45016846792`
 - Pinned Lean: `4.33.0`
 - Pinned Mathlib: `db584cd6d46c92f209a44c0f1c829460d327499d`
 
-The Lean run reported:
+The successful Lean run reported:
 
 ```text
 SOURCE_INVENTORY=PASS|MODULES=164
@@ -21,7 +22,7 @@ STRONG_THEOREMS_AUDIT=PASS|TARGETS=53|STANDARD_ONLY=true|RH_PROVED=false
 WITNESS_ADMISSION=OPEN|RH_PROVED=false
 ```
 
-The native cutout contains **168 byte-preserved Lean sources** split into three authenticated stages:
+The successful native cutout authenticated **168 byte-preserved Lean sources** in three stages:
 
 ```text
 STAGE1=108  spectral/foundation sources
@@ -29,13 +30,18 @@ STAGE2=56   project/root theorem sources
 STAGE3=4    audit/admission sources
 ```
 
-## Scope
+`PROVENANCE.json` pins the source commit, toolchain, successful runs, artifact identifiers, package digest, and theorem/audit counts. `verified/original-paths.txt` pins the complete 168-source inventory. `tools/verify_snapshot.py` independently checks the nested `SMOLL3PKG1` / `SMOLLSRC1` framing, source hashes, stage partition, reconstruction, and tamper rejection once the exact cutout artifact is available.
 
-This repository verifies transport integrity and preserves exact provenance. It does **not** turn the source package into a new mathematical proof, does not erase any theorem premise, and does not claim the Riemann hypothesis.
+## Target-side import status
+
+Workflow run `45065114970` was attempted twice. Both attempts ended before GitHub assigned a runner: `steps=null`, so no checkout, artifact download, package verification, or reconstruction command executed. The workflow remains retryable and fail-closed; this is an external execution obstruction rather than a failed package or theorem check.
+
+## Scope boundary
+
+This repository records and transports verified provenance. It does **not** erase theorem premises, does not manufacture a new Lean proof, and does not claim the Riemann hypothesis.
 
 ```text
+TARGET_SNAPSHOT_VERIFICATION=EXTERNALLY_BLOCKED_BEFORE_EXECUTION
 WITNESS_ADMISSION=OPEN
 RH_PROVED=false
 ```
-
-`verified/lean-cutout.smoll3.xz` is a deterministic compressed transport of the exact package emitted by the successful native C source-cutout run. The repository workflow checks both compressed and uncompressed SHA-256 values, independently verifies the nested package framing and every source digest, reconstructs all 168 sources, checks the complete path inventory, and rejects tampering. It does not execute Lean or Lake.
