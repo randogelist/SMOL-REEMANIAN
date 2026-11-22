@@ -23,11 +23,17 @@
     "artifact_id": 14752281135,
     "artifact_sha256": "797695178bd81f1eb8e98c311e45d9337e6a80f2d230d8397f38fbaf9c2bd8aa",
     "package_sha256": "90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a",
-    "compressed_package": "verified/lean-cutout.smoll3.xz",
-    "compressed_package_sha256": "91e9c1fbe132686c905e5b20f9c837c84766c1b97e44918ba275b788659d2605",
     "source_files": 168,
     "stage_counts": [108, 56, 4],
     "result": "SMOLL_NATIVE_LEAN_CUTOUT=PASS"
+  },
+  "target_import": {
+    "workflow": ".github/workflows/import-verified-snapshot.yml",
+    "run_id": 45065114970,
+    "attempts": 2,
+    "job_steps": null,
+    "status": "EXTERNALLY_BLOCKED_BEFORE_RUNNER_ASSIGNMENT",
+    "snapshot_verification": "UNVERIFIED"
   },
   "toolchain": {
     "lean": "leanprover/lean4:v4.33.0",
