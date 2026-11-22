@@ -1,0 +1,64 @@
+name: Import verified Smoll snapshot
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-verified-snapshot.yml"
+      - "tools/verify_snapshot.py"
+      - "verified/original-paths.txt"
+      - "PROVENANCE.json"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: smol-imported-snapshot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact target revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Download exact successful source-run artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: smoll-native-cutout-d8004021983f45e22c4f1cc45e0bee8e8e665780-1
+          path: imported
+          repository: randogelist/Smoll-Reemanian
+          run-id: 45016846792
+          github-token: ${{ github.token }}
+
+      - name: Verify and reconstruct all 168 Lean sources
+        run: |
+          set -euo pipefail
+          test "$(sha256sum imported/lean-cutout.smoll3 | cut -d' ' -f1)" = \
+            "90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a"
+          python3 tools/verify_snapshot.py \
+            --package imported/lean-cutout.smoll3 \
+            --paths verified/original-paths.txt \
+            --output reconstructed \
+            --tamper-test \
+            | tee snapshot-verification.log
+          test "$(find reconstructed -type f -name '*.lean' | wc -l)" = 168
+          grep -F "SMOL_SNAPSHOT_VERIFY=PASS FILES=168 STAGE1=108 STAGE2=56 STAGE3=4" \
+            snapshot-verification.log
+
+      - name: Retain target-side verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smol-import-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            PROVENANCE.json
+            snapshot-verification.log
+            verified/original-paths.txt
+          if-no-files-found: error
+          retention-days: 90
