@@ -32,9 +32,24 @@ STAGE3=4    audit/admission sources
 
 `PROVENANCE.json` pins the source commit, toolchain, successful runs, artifact identifiers, package digest, and theorem/audit counts. `verified/original-paths.txt` pins the complete 168-source inventory. `tools/verify_snapshot.py` independently checks the nested `SMOLL3PKG1` / `SMOLLSRC1` framing, source hashes, stage partition, reconstruction, and tamper rejection once the exact cutout artifact is available.
 
-## Target-side import status
+## Integrity result
 
-Workflow run `45065114970` was attempted twice. Both attempts ended before GitHub assigned a runner: `steps=null`, so no checkout, artifact download, package verification, or reconstruction command executed. The workflow remains retryable and fail-closed; this is an external execution obstruction rather than a failed package or theorem check.
+The exact package was independently checked without Lean:
+
+```text
+SMOL_SNAPSHOT_VERIFY=PASS FILES=168 STAGE1=108 STAGE2=56 STAGE3=4
+SHA256=90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a
+```
+
+This confirms byte transport and framing only; it does not replace the source run's Lean/kernel evidence.
+
+## Target-side external replay
+
+- Run `45065114970`, attempts 1 and 2: failed before runner assignment, `steps=null`.
+- Run `45065461952`: failed before runner assignment, `steps=null`.
+- Run `45065579979`, using `ubuntu-latest`: failed before runner assignment, `steps=null`.
+
+No target run reached checkout, artifact download, verification, or reconstruction. The workflow remains retryable and fail-closed. The repeated result identifies an external runner-allocation obstruction, not a rejected package or failed theorem.
 
 ## Scope boundary
 
