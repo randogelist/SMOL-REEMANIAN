@@ -1,0 +1,46 @@
+name: Repository CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smol-repository-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repository-contract:
+    name: Validate provenance and snapshot contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+
+      - name: Check Python sources compile
+        run: |
+          set -euo pipefail
+          python3 -m py_compile \
+            tools/check_repository.py \
+            tools/verify_snapshot.py
+
+      - name: Validate repository contract
+        run: |
+          set -euo pipefail
+          python3 tools/check_repository.py | tee repository-ci.log
+          grep -F "SMOL_REPOSITORY_CI=PASS" repository-ci.log
+
+      - name: Confirm fail-closed proof status
+        run: |
+          set -euo pipefail
+          grep -F "WITNESS_ADMISSION=OPEN" GPT.txt
+          grep -F "NATIVE_RH_PROVED=FALSE" GPT.txt
+          ! grep -R -F "RH_PROVED=true" README.md GPT.txt INDEX-WORTHY.txt PROVENANCE.json

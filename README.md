@@ -30,7 +30,25 @@ STAGE2=56   project/root theorem sources
 STAGE3=4    audit/admission sources
 ```
 
-`PROVENANCE.json` pins the source commit, toolchain, successful runs, artifact identifiers, package digest, and theorem/audit counts. `verified/original-paths.txt` pins the complete 168-source inventory. `tools/verify_snapshot.py` independently checks the nested `SMOLL3PKG1` / `SMOLLSRC1` framing, source hashes, stage partition, reconstruction, and tamper rejection once the exact cutout artifact is available.
+`PROVENANCE.json` pins the source commit, toolchain, successful runs, artifact identifiers, package digest, and theorem/audit counts. `verified/original-paths.txt` pins the complete 168-source inventory. `tools/verify_snapshot.py` checks the nested `SMOLL3PKG1` / `SMOLLSRC1` framing, source hashes, stage partition, reconstruction, and tamper rejection once the exact cutout artifact is available.
+
+## Continuous integration
+
+Two fail-closed workflows are installed:
+
+1. **Repository CI** — `.github/workflows/ci.yml`
+   - runs on pushes to `main`, pull requests, and manual dispatches;
+   - validates provenance, the 168-file inventory and `108 / 56 / 4` stage split;
+   - checks Python syntax, action SHA pinning, package identity, and proof-status markers;
+   - is self-contained and does not need source-repository access.
+
+2. **Snapshot replay** — `.github/workflows/import-verified-snapshot.yml`
+   - runs by manual dispatch;
+   - downloads the exact successful artifact from the private source repository;
+   - requires the repository secret `SMOLL_SOURCE_TOKEN` with Actions-artifact read access;
+   - reconstructs all 168 sources and performs tamper rejection.
+
+See [`CI.md`](CI.md) for the exact contract.
 
 ## Integrity result
 
@@ -43,20 +61,23 @@ SHA256=90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a
 
 This confirms byte transport and framing only; it does not replace the source run's Lean/kernel evidence.
 
-## Target-side external replay
+## Earlier target-side runner obstruction
 
-- Run `45065114970`, attempts 1 and 2: failed before runner assignment, `steps=null`.
-- Run `45065461952`: failed before runner assignment, `steps=null`.
-- Run `45065579979`, using `ubuntu-latest`: failed before runner assignment, `steps=null`.
+Earlier import attempts never received a runner:
 
-No target run reached checkout, artifact download, verification, or reconstruction. The workflow remains retryable and fail-closed. The repeated result identifies an external runner-allocation obstruction, not a rejected package or failed theorem.
+```text
+45065114970 attempts 1 and 2: steps=null
+45065461952: steps=null
+45065579979: steps=null
+```
+
+No attempt reached checkout or package verification. The new self-contained repository CI separates basic repository health from the private cross-repository replay gate.
 
 ## Scope boundary
 
-This repository records and transports verified provenance. It does **not** erase theorem premises, does not manufacture a new Lean proof, and does not claim the Riemann hypothesis.
+This repository records and transports verified provenance. It does **not** erase theorem premises, manufacture a new Lean proof, or claim the Riemann hypothesis.
 
 ```text
-TARGET_SNAPSHOT_VERIFICATION=EXTERNALLY_BLOCKED_BEFORE_EXECUTION
 WITNESS_ADMISSION=OPEN
 RH_PROVED=false
 ```

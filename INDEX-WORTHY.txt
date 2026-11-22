@@ -1,4 +1,4 @@
-SMOL-REEMANIAN — VERIFIED SOURCE-PROVENANCE REGISTER
+SMOL-REEMANIAN — VERIFIED SOURCE-PROVENANCE AND CI REGISTER
 
 SOURCE OF TRUTH
   repository: randogelist/Smoll-Reemanian
@@ -19,6 +19,7 @@ EXTERNAL LEAN EVIDENCE
 NATIVE SOURCE CUTOUT
   run: 45016846792
   artifact: 14752281135
+  artifact name: smoll-native-cutout-d8004021983f45e22c4f1cc45e0bee8e8e665780-1
   artifact SHA-256: 797695178bd81f1eb8e98c311e45d9337e6a80f2d230d8397f38fbaf9c2bd8aa
   package SHA-256: 90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a
   source files: 168
@@ -29,7 +30,28 @@ TARGET REPOSITORY MATERIAL
   verified/original-paths.txt: complete sorted 168-source inventory
   verified/lean-cutout.sha256: expected package digest
   tools/verify_snapshot.py: independent nested-package and source verifier
-  .github/workflows/import-verified-snapshot.yml: exact artifact import/reconstruction gate
+  tools/check_repository.py: fail-closed provenance/inventory/workflow checker
+  CI.md: CI operation and secret contract
+
+CONTINUOUS INTEGRATION
+  automatic workflow: .github/workflows/ci.yml
+  triggers: push to main; pull_request; workflow_dispatch
+  checks: Python syntax; provenance; 168-source inventory; 108,56,4 stage split;
+          package identity; pinned action SHAs; fail-closed proof-status markers
+  external artifact access required: no
+  Lean or Lake execution: no
+  status: CONFIGURED_PENDING_EXTERNAL_RUN
+
+EXACT SNAPSHOT REPLAY
+  workflow: .github/workflows/import-verified-snapshot.yml
+  trigger: workflow_dispatch
+  required secret: SMOLL_SOURCE_TOKEN
+  source repository: randogelist/Smoll-Reemanian
+  pinned source run: 45016846792
+  pinned artifact name: smoll-native-cutout-d8004021983f45e22c4f1cc45e0bee8e8e665780-1
+  reconstruction target: 168 Lean sources
+  tamper rejection: required
+  status: CONFIGURED_REQUIRES_SECRET_AND_RUNNER
 
 INDEPENDENT NON-LEAN CHECK
   result: PASS
@@ -39,7 +61,7 @@ INDEPENDENT NON-LEAN CHECK
   tamper rejection: PASS
   interpretation: transport integrity only, not a replacement kernel proof
 
-TARGET-SIDE EXTERNAL EXECUTION
+PRIOR TARGET-SIDE EXTERNAL EXECUTION
   run 45065114970, attempts 1 and 2: no runner; steps=null
   run 45065461952: no runner; steps=null
   run 45065579979 on ubuntu-latest: no runner; steps=null
@@ -47,9 +69,8 @@ TARGET-SIDE EXTERNAL EXECUTION
   interpretation: external runner-allocation obstruction, not package rejection
 
 SCOPE BOUNDARY
-  This repository preserves verified provenance and a fail-closed import gate.
+  This repository preserves verified provenance and fail-closed CI gates.
   It does not execute Lean locally, erase theorem premises, or create a new proof.
-  TARGET_SNAPSHOT_VERIFICATION=UNVERIFIED_BY_TARGET_CI
   WITNESS_ADMISSION=OPEN
   RH_PROVED=false
 

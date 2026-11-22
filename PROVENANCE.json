@@ -22,18 +22,24 @@
     "run_id": 45016846792,
     "artifact_id": 14752281135,
     "artifact_sha256": "797695178bd81f1eb8e98c311e45d9337e6a80f2d230d8397f38fbaf9c2bd8aa",
+    "artifact_name": "smoll-native-cutout-d8004021983f45e22c4f1cc45e0bee8e8e665780-1",
     "package_sha256": "90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a",
     "source_files": 168,
     "stage_counts": [108, 56, 4],
     "result": "SMOLL_NATIVE_LEAN_CUTOUT=PASS"
   },
-  "target_import": {
-    "workflow": ".github/workflows/import-verified-snapshot.yml",
-    "run_id": 45065114970,
-    "attempts": 2,
+  "target_ci": {
+    "repository_contract_workflow": ".github/workflows/ci.yml",
+    "snapshot_replay_workflow": ".github/workflows/import-verified-snapshot.yml",
+    "snapshot_replay_secret": "SMOLL_SOURCE_TOKEN",
+    "repository_contract_status": "CONFIGURED_PENDING_EXTERNAL_RUN",
+    "snapshot_replay_status": "CONFIGURED_REQUIRES_SECRET_AND_RUNNER"
+  },
+  "prior_target_import_attempts": {
+    "run_ids": [45065114970, 45065461952, 45065579979],
+    "total_attempts": 4,
     "job_steps": null,
-    "status": "EXTERNALLY_BLOCKED_BEFORE_RUNNER_ASSIGNMENT",
-    "snapshot_verification": "UNVERIFIED"
+    "status": "EXTERNALLY_BLOCKED_BEFORE_RUNNER_ASSIGNMENT"
   },
   "toolchain": {
     "lean": "leanprover/lean4:v4.33.0",

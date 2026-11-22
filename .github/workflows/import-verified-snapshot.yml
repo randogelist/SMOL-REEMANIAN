@@ -1,44 +1,61 @@
-name: Import verified Smoll snapshot
+name: Replay verified Smoll snapshot
 
 on:
-  push:
-    paths:
-      - ".github/workflows/import-verified-snapshot.yml"
-      - "tools/verify_snapshot.py"
-      - "verified/original-paths.txt"
-      - "PROVENANCE.json"
   workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Exact successful source cutout run
+        required: true
+        default: "45016846792"
+      artifact_name:
+        description: Exact source artifact name
+        required: true
+        default: smoll-native-cutout-d8004021983f45e22c4f1cc45e0bee8e8e665780-1
 
 permissions:
-  actions: read
   contents: read
+  actions: read
 
 concurrency:
-  group: smol-imported-snapshot-${{ github.ref }}
-  cancel-in-progress: true
+  group: smol-snapshot-replay-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   verify-import:
+    name: Download, verify, and reconstruct pinned snapshot
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Check out exact target revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
 
+      - name: Require source-artifact token
+        env:
+          SOURCE_TOKEN: ${{ secrets.SMOLL_SOURCE_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${SOURCE_TOKEN}" ]]; then
+            echo "::error::Repository secret SMOLL_SOURCE_TOKEN is required to read the private source repository artifact."
+            exit 1
+          fi
+
       - name: Download exact successful source-run artifact
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: smoll-native-cutout-d8004021983f45e22c4f1cc45e0bee8e8e665780-1
+          name: ${{ inputs.artifact_name }}
           path: imported
           repository: randogelist/Smoll-Reemanian
-          run-id: 45016846792
-          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ secrets.SMOLL_SOURCE_TOKEN }}
 
-      - name: Verify and reconstruct all 168 Lean sources
+      - name: Verify pinned package and reconstruct all 168 Lean sources
         run: |
           set -euo pipefail
+          test "${{ inputs.source_run_id }}" = "45016846792"
+          test "${{ inputs.artifact_name }}" = \
+            "smoll-native-cutout-d8004021983f45e22c4f1cc45e0bee8e8e665780-1"
           test "$(sha256sum imported/lean-cutout.smoll3 | cut -d' ' -f1)" = \
             "90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a"
           python3 tools/verify_snapshot.py \
@@ -48,17 +65,18 @@ jobs:
             --tamper-test \
             | tee snapshot-verification.log
           test "$(find reconstructed -type f -name '*.lean' | wc -l)" = 168
-          grep -F "SMOL_SNAPSHOT_VERIFY=PASS FILES=168 STAGE1=108 STAGE2=56 STAGE3=4" \
+          grep -F \
+            "SMOL_SNAPSHOT_VERIFY=PASS FILES=168 STAGE1=108 STAGE2=56 STAGE3=4" \
             snapshot-verification.log
 
-      - name: Retain target-side verification evidence
+      - name: Retain target-side replay evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: smol-import-evidence-${{ github.sha }}-${{ github.run_attempt }}
+          name: smol-snapshot-replay-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             PROVENANCE.json
             snapshot-verification.log
             verified/original-paths.txt
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 90
