@@ -1,0 +1,69 @@
+{
+  "schema": "smol-reemanian-certificate-to-rh-migration-v1",
+  "target": {
+    "repository": "randogelist/SMOL-REEMANIAN",
+    "branch": "codex/certificate-to-rh-theorem-chain",
+    "status": "STATIC_MIGRATION_IMPORT_CLOSURE_INCOMPLETE"
+  },
+  "source": {
+    "repository": "randogelist/Smoll-Reemanian",
+    "commit": "d8004021983f45e22c4f1cc45e0bee8e8e665780",
+    "tree": "10c1c769bf4f8cfc9d010fdfeb683b89616e1b52",
+    "external_lean_run": 45016846802,
+    "external_standard_only_audit_targets": 53
+  },
+  "migrated_exact_source_files": [
+    {
+      "path": "W9Certificate/Actual.lean",
+      "source_blob": "064b209d0fbb7987875a17c55ea8b9110ac83931",
+      "role": "finite W9 actual-row seed"
+    },
+    {
+      "path": "SmollReemanian/ActualMomentEnergyWindow.lean",
+      "source_blob": "49860de1169c8634df7c42b0c1509b88c7e63307",
+      "role": "W9 seed and successor iff RH"
+    },
+    {
+      "path": "SmollReemanian/StrongPNTWindowHarness.lean",
+      "source_blob": "3e1416c7e3f401047fbaf75b923788003ce2a0e4",
+      "role": "Strong-PNT enclosure/contraction to RH"
+    },
+    {
+      "path": "SmollReemanian/StrongPNTRationalDiscreteSchedule.lean",
+      "source_blob": "f8f094e732d33c8c854a1673174ab63842a789ba",
+      "role": "countable sound finite-packet schedule to RH"
+    }
+  ],
+  "target_facade_files": [
+    "SmollReemanian/CertificateToRH.lean",
+    "SmollReemanian/CertificateToRHTypes.lean",
+    "SmollReemanian/CertificateToRHAudit.lean"
+  ],
+  "first_missing_direct_imports": [
+    "W9Certificate/Arithmetic.lean",
+    "W9Certificate/Imported/AnchorHeight.lean",
+    "AngularMaster/LowHeightGeometry.lean",
+    "RH_HilbertLimit/ZeroBudgetCandidate.lean",
+    "SmollReemanian/BernsteinMomentBridge.lean",
+    "SmollReemanian/BernsteinUniformEnergyCriterion.lean",
+    "SmollReemanian/StrongPNTRationalMassPacket.lean"
+  ],
+  "load_bearing_endpoints": [
+    "W9Certificate.actualVariation_eq_one",
+    "SmollReemanian.actualMomentEnergyWindow_through_nine",
+    "SmollReemanian.ACTUAL_MOMENT_ENERGY_STEP_FROM_NINE_IFF_NATIVE_RH",
+    "SmollReemanian.nativeRH_of_strongPNTBernsteinContraction",
+    "SmollReemanian.nativeRH_of_discreteSoundRationalMassPackets"
+  ],
+  "verification": {
+    "source_exact_head": "PASS",
+    "target_static_copy": "PASS",
+    "target_import_closure": "INCOMPLETE",
+    "target_external_compile": "UNVERIFIED_RUNNER_UNAVAILABLE",
+    "local_lean_execution": "FORBIDDEN_AND_NOT_PERFORMED"
+  },
+  "proof_status": {
+    "witness_admission": "OPEN",
+    "rh_proved": false
+  }
+}
