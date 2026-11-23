@@ -13,8 +13,10 @@ TARGET TOPOLOGY
   active branch: main
   exact full source closure: verified-source Git submodule
   target facade: SMOL/ClosestToRH.lean
-  exact-type surface: SMOL/ClosestToRHTypes.lean
-  axiom surface: SMOL/ClosestToRHAudit.lean
+  constant route: SMOL/RadiusThreeConstantRoute.lean
+  constant route B-tier register: CONSTANT_ROUTE_B_TIER.md
+  exact-type surfaces: SMOL/ClosestToRHTypes.lean; SMOL/RadiusThreeConstantTypes.lean
+  axiom surfaces: SMOL/ClosestToRHAudit.lean; SMOL/RadiusThreeConstantAudit.lean
 
 LOAD-BEARING CHAIN
   W9Certificate.actualVariation_eq_one
@@ -28,15 +30,35 @@ LOAD-BEARING CHAIN
   SmollReemanian.nativeRH_of_discreteSoundRationalMassPackets
     DiscreteSoundRationalMassPackets -> RiemannHypothesis
 
+RADIUS-THREE CONSTANT ROUTE
+  source theorem commit: bb8765e9457b87ffa45424aa5e8a364cd8d8c642
+  source external run: 45016823546 PASS
+  verified source result:
+    zetaOne(s) != 0 on closedBall(3/2,3)
+    RadiusThreeBoundaryConstant C ->
+      ||D^n regularizedPrime(3/2)|| <= n! C / 3^n
+  target compactness candidate:
+    exists C >= 0, RadiusThreeBoundaryConstant C
+  explicit numerical reduction:
+    RadiusThreeModulusBounds A delta ->
+      RadiusThreeBoundaryConstant (A / delta)
+  interpretation:
+    some finite C exists non-effectively;
+    a terminating certificate still needs explicit checkable A and delta.
+
 CLOSEST REMAINING INPUTS
-  1. Construct StrongPNTBernsteinContraction D for an actual moment enclosure.
-  2. Or construct DiscreteSoundRationalMassPackets: one separately sound,
-     accepted rational mass packet at every positive integer precision.
-  3. Admit an argument-free candidate only after exact compilation and
+  1. Construct rational A with ||zetaOne'(s)|| <= A on |s-3/2|=3.
+  2. Construct rational delta>0 with delta <= ||zetaOne(s)|| on that sphere.
+  3. Set C=A/delta and transport the Cauchy bound to actual theta moments.
+  4. Fit those moment intervals into every post-W9 Bernstein window.
+  5. Or construct DiscreteSoundRationalMassPackets directly.
+  6. Admit an argument-free candidate only after exact compilation and
      standard-only transitive axiom audit.
 
 STATUS
-  source-side compile and 53-entrypoint audit: PASS at pinned commit
+  source radius-three disk and conditional Cauchy bound: A-tier PASS
+  target compactness/modulus facade: PREPARED; external compile unavailable
+  existence of unspecified C alone: INSUFFICIENT FOR RH
   target-side submodule/facade compile: UNVERIFIED; runner unavailable
   local Lean/Lake execution: not performed
   WITNESS_ADMISSION=OPEN

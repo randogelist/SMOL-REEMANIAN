@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Compile exact source closure and compact RH facade
+    name: Compile exact source closure, RH facade, and constant route
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:
@@ -117,15 +117,18 @@ jobs:
           lake exe cache get 2>&1 | tee ci-results/mathlib-cache.log
           git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
 
-      - name: Compile exact upstream root and target facade
+      - name: Compile exact upstream root and target facades
         run: |
           set -euo pipefail
           lake build SmollReemanian SMOL 2>&1 | tee ci-results/build.log
           lake env lean SMOL/ClosestToRHTypes.lean 2>&1 | tee ci-results/types.log
           lake env lean SMOL/ClosestToRHAudit.lean 2>&1 | tee ci-results/axioms.log
-          ! grep -F "sorryAx" ci-results/axioms.log
+          lake env lean SMOL/RadiusThreeConstantTypes.lean 2>&1 | tee ci-results/constant-types.log
+          lake env lean SMOL/RadiusThreeConstantAudit.lean 2>&1 | tee ci-results/constant-axioms.log
+          ! grep -F "sorryAx" ci-results/axioms.log ci-results/constant-axioms.log
           ! grep -F "RH_PROVED=true" README.md GPT.txt INDEX-WORTHY.txt
           echo "SMOL_CLOSEST_TO_RH=PASS SOURCE=d8004021983f45e22c4f1cc45e0bee8e8e665780"
+          echo "SMOL_RADIUS_THREE_CONSTANT_ROUTE=PASS"
 
       - name: Retain exact-head evidence
         if: always()

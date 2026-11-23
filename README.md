@@ -16,7 +16,8 @@ run:    45016846802
 
 The top-level Lean source directories are symlinks into that exact commit, so
 the target package exposes the same 168 authenticated Lean sources without
-rewriting them. `SMOL/ClosestToRH.lean` is the small target-specific facade.
+rewriting them. `SMOL/ClosestToRH.lean` is the compact certificate-to-RH
+facade.
 
 ## Closest verified theorem frontier
 
@@ -37,6 +38,33 @@ These are genuine verified theorem implications at the pinned source commit.
 They do not construct the Strong-PNT contraction or the uniform sound packet
 schedule.
 
+## Radius-three one-constant route
+
+`SMOL/RadiusThreeConstantRoute.lean` isolates the earlier analytic route based
+on one boundary constant:
+
+```text
+RadiusThreeBoundaryConstant C :=
+  ||-zetaOne'(s)/zetaOne(s)|| <= C on |s - 3/2| = 3
+```
+
+The W9 radius-three zero-free disk and its conditional Cauchy derivative bound
+were externally verified in source run `45016823546`. The target facade also
+records the non-effective compactness statement that some finite `C` exists.
+
+For a terminating certificate, the useful numerical reduction is:
+
+```text
+||zetaOne'(s)|| <= A
+0 < delta <= ||zetaOne(s)||
+--------------------------------
+C = A / delta
+```
+
+Existence of an unspecified `C` alone does not prove the post-W9 Bernstein
+successor. It must still be transported through the theta coordinate and fitted
+inside every actual moment-energy window. See `CONSTANT_ROUTE_B_TIER.md`.
+
 ## External verification
 
 `.github/workflows/closest-to-rh.yml` checks out the pinned private submodule,
@@ -45,8 +73,9 @@ root and the compact `SMOL` facade, enforces exact theorem types, and prints
 transitive axioms. It requires repository secret `SMOLL_SOURCE_TOKEN` with read
 access to `randogelist/Smoll-Reemanian`.
 
-The GitHub runner is currently unavailable, so this target-side compilation is
-not yet evidenced. No local Lean or Lake execution was performed.
+The GitHub runner is currently unavailable, so target-side compilation of the
+new constant-route facade is not yet evidenced. No local Lean or Lake execution
+was performed.
 
 ```text
 WITNESS_ADMISSION=OPEN
