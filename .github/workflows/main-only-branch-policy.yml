@@ -1,0 +1,88 @@
+name: Enforce main-only branch policy
+
+on:
+  push:
+    branches:
+      - main
+  create:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smol-main-only-branch-policy
+  cancel-in-progress: true
+
+jobs:
+  enforce-main-only:
+    name: Delete every non-main branch
+    if: github.event_name != 'create' || github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete non-main refs and verify the branch set
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          repository = os.environ["GH_REPOSITORY"]
+          token = os.environ["GH_TOKEN"]
+          api = f"https://api.github.com/repos/{repository}"
+          headers = {
+              "Authorization": f"Bearer {token}",
+              "Accept": "application/vnd.github+json",
+              "X-GitHub-Api-Version": "2022-11-28",
+              "User-Agent": "smol-main-only-branch-policy",
+          }
+
+          def request(url: str, method: str = "GET"):
+              req = urllib.request.Request(url, method=method, headers=headers)
+              try:
+                  with urllib.request.urlopen(req) as response:
+                      payload = response.read()
+              except urllib.error.HTTPError as exc:
+                  detail = exc.read().decode("utf-8", errors="replace")
+                  raise SystemExit(
+                      f"GitHub API {method} {url} failed: {exc.code} {detail}"
+                  ) from exc
+              if not payload:
+                  return None
+              return json.loads(payload)
+
+          def list_branches() -> list[str]:
+              names: list[str] = []
+              page = 1
+              while True:
+                  data = request(f"{api}/branches?per_page=100&page={page}")
+                  assert isinstance(data, list)
+                  names.extend(item["name"] for item in data)
+                  if len(data) < 100:
+                      return names
+                  page += 1
+
+          before = list_branches()
+          if "main" not in before:
+              raise SystemExit(f"Default branch main is missing: {before}")
+
+          for name in before:
+              if name == "main":
+                  continue
+              encoded_ref = urllib.parse.quote(f"heads/{name}", safe="/")
+              request(f"{api}/git/refs/{encoded_ref}", method="DELETE")
+              print(f"DELETED_BRANCH={name}")
+
+          remaining = list_branches()
+          if remaining != ["main"]:
+              raise SystemExit(f"Main-only policy failed; remaining branches: {remaining}")
+
+          print("MAIN_ONLY_BRANCH_POLICY=PASS")
+          PY
