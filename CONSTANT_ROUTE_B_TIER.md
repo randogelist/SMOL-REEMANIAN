@@ -1,5 +1,18 @@
 # B-tier continuation: the radius-three constant route
 
+## Frozen scope
+
+The authoritative remaining statements are frozen in
+`FROZEN_GOALS_O1_O4.md` and are referenced here by the fixed identifiers
+O1, O2, O3, and O4.  This document supplies derivational context only; it does
+not alter, weaken, replace, or reorder those goals.
+
+```text
+ORDER=O1 -> O2 -> O3 -> O4 -> RH
+ACTIVE_GOAL=O1
+CHANGE_PROTOCOL=EXPLICIT_USER_INSTRUCTION_REQUIRED
+```
+
 ## The one-constant input
 
 Let
@@ -40,7 +53,7 @@ The target file reproduces this theorem route for target-side replay, but the
 new target commit is not A-tier until its own external compilation and axiom
 audit pass.
 
-## Existence versus certificate data
+## O1 — existence versus certificate data
 
 Compactness gives
 
@@ -49,10 +62,10 @@ Compactness gives
 \]
 
 This is non-effective. It proves a finite bound exists but does not reveal a
-number that a terminating checker can store or compare.
+number that a terminating checker can store or compare, so it does not close
+O1.
 
-A concrete route is to certify two real constants `A` and `delta` such that
-on the boundary sphere
+O1 requires explicit rational `A` and `delta` such that on the boundary sphere
 
 \[
 \|\zeta_1'(s)\|\le A,
@@ -69,6 +82,46 @@ Then
 This finite reduction is encoded by `SMOL.RadiusThreeModulusBounds A delta`
 and `SMOL.radiusThreeBoundaryConstant_of_modulusBounds`.
 
+## O2 — effective center transport
+
+The intended bound is
+
+\[
+\left\|P_{\mathrm{reg}}^{(n)}(\tfrac12)\right\|
+\le
+\frac{n!C}{3^n}\left(\frac32\right)^{n+1}
+=
+\frac{3n!C}{2^{n+1}}.
+\]
+
+O2 additionally requires a finite, rationally bounded Taylor remainder after
+truncation.  Exact `HasSum` transport without that finite remainder is not O2.
+
+## O3 — actual moment enclosure
+
+O3 requires finite rational `a_n` and `epsilon_n >= 0` satisfying
+
+\[
+|\operatorname{actualNormalizedMoment}(n)-a_n|\le\varepsilon_n,
+\]
+
+with every regularized-prime, archimedean, square-coordinate, truncation, and
+`actualKappa` normalization error accounted for explicitly.
+
+## O4 — uniform Bernstein contraction
+
+O4 requires the explicit enclosure `D` from O3 to satisfy
+
+\[
+\forall N\ge9,\quad
+\mathsf{Window}(N)\Longrightarrow
+\mathsf{StrongPNTWindowFit}(D,N+1).
+\]
+
+Equivalently, prove `StrongPNTBernsteinContraction D`.  The already verified
+handoff gives the post-W9 successor and then the literal Riemann hypothesis.
+A W10 fit is a checkpoint only and does not close O4.
+
 ## Why an unspecified C does not yet close RH
 
 The scalar successor needed after W9 is
@@ -82,29 +135,19 @@ The scalar successor needed after W9 is
 \]
 
 Existence of some `C` controls derivatives at the shifted prime anchor, but a
-certificate still needs:
-
-1. a quantitative transport from `P_reg` to the literal theta logarithmic
-   moments at `z=0`;
-2. explicit archimedean and square-coordinate terms;
-3. finite truncation errors;
-4. a proof that the resulting moment interval fits every exact Bernstein
-   window.
-
-Therefore
+certificate still needs O1, O2, O3, and O4 in their frozen order.
 
 ```text
-SOME_FINITE_C_EXISTS          established at B-tier candidate level
-EXPLICIT_CHECKABLE_C          open
-C_TO_ACTUAL_MOMENT_ENCLOSURE  open
-ENCLOSURE_TO_ALL_WINDOWS      open
-WITNESS_ADMISSION             open
-RH_PROVED                     false
+O1_EXPLICIT_CHECKABLE_A_DELTA          OPEN
+O2_EFFECTIVE_CENTER_AND_FINITE_TAIL    OPEN_B_TIER_CANDIDATE_EXISTS
+O3_ACTUAL_MOMENT_ENCLOSURE             OPEN
+O4_UNIFORM_BERNSTEIN_CONTRACTION       OPEN
+WITNESS_ADMISSION                      OPEN
+RH_PROVED                              false
 ```
 
-## Next microscopic target
+## Active microscopic target
 
-Construct explicit rational bounds `A` and `delta` on the radius-three sphere.
-This is the smallest quantitative endpoint on the constant route. Once those
-are available, `C=A/delta` is finite certificate data and can feed the Cauchy,
-Taylor, moment-enclosure, and Bernstein-window stages.
+O1: construct explicit rational bounds `A` and `delta` on the radius-three
+sphere. Once those are available, `C=A/delta` is finite certificate data and
+feeds O2.

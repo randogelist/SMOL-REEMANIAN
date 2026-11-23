@@ -40,8 +40,8 @@ schedule.
 
 ## Radius-three one-constant route
 
-`SMOL/RadiusThreeConstantRoute.lean` isolates the earlier analytic route based
-on one boundary constant:
+`SMOL/RadiusThreeConstantRoute.lean` isolates the analytic route based on one
+boundary constant:
 
 ```text
 RadiusThreeBoundaryConstant C :=
@@ -63,7 +63,31 @@ C = A / delta
 
 Existence of an unspecified `C` alone does not prove the post-W9 Bernstein
 successor. It must still be transported through the theta coordinate and fitted
-inside every actual moment-energy window. See `CONSTANT_ROUTE_B_TIER.md`.
+inside every actual moment-energy window.
+
+## Frozen goals O1–O4
+
+The authoritative remaining route is frozen in
+[`FROZEN_GOALS_O1_O4.md`](FROZEN_GOALS_O1_O4.md):
+
+```text
+O1  explicit rational radius-three modulus certificate A, delta
+O2  effective center transport plus finite Taylor remainder
+O3  explicit actual normalized-moment interval enclosures
+O4  uniform post-W9 Strong-PNT Bernstein contraction
+```
+
+The order is fixed:
+
+```text
+O1 -> O2 -> O3 -> O4 -> ActualMomentEnergyStepFromNine <=> RH
+```
+
+These goals may not be silently replaced, weakened, or reordered by later
+experiments or refactoring. An amendment requires an explicit user instruction.
+The active microscopic goal is O1.
+
+See also `CONSTANT_ROUTE_B_TIER.md` for the analytic context.
 
 ## External verification
 
@@ -78,6 +102,10 @@ new constant-route facade is not yet evidenced. No local Lean or Lake execution
 was performed.
 
 ```text
+O1=OPEN
+O2=OPEN_B_TIER_CANDIDATE_EXISTS
+O3=OPEN
+O4=OPEN
 WITNESS_ADMISSION=OPEN
 RH_PROVED=false
 ```

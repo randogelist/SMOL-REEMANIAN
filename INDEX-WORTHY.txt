@@ -15,6 +15,7 @@ TARGET TOPOLOGY
   target facade: SMOL/ClosestToRH.lean
   constant route: SMOL/RadiusThreeConstantRoute.lean
   constant route B-tier register: CONSTANT_ROUTE_B_TIER.md
+  frozen goals register: FROZEN_GOALS_O1_O4.md
   exact-type surfaces: SMOL/ClosestToRHTypes.lean; SMOL/RadiusThreeConstantTypes.lean
   axiom surfaces: SMOL/ClosestToRHAudit.lean; SMOL/RadiusThreeConstantAudit.lean
 
@@ -46,19 +47,51 @@ RADIUS-THREE CONSTANT ROUTE
     some finite C exists non-effectively;
     a terminating certificate still needs explicit checkable A and delta.
 
-CLOSEST REMAINING INPUTS
-  1. Construct rational A with ||zetaOne'(s)|| <= A on |s-3/2|=3.
-  2. Construct rational delta>0 with delta <= ||zetaOne(s)|| on that sphere.
-  3. Set C=A/delta and transport the Cauchy bound to actual theta moments.
-  4. Fit those moment intervals into every post-W9 Bernstein window.
-  5. Or construct DiscreteSoundRationalMassPackets directly.
-  6. Admit an argument-free candidate only after exact compilation and
-     standard-only transitive axiom audit.
+FROZEN GOAL CHAIN — AUTHORITATIVE
+  status: FROZEN
+  version: 1
+  order: O1 -> O2 -> O3 -> O4 -> RH
+  active goal: O1
+  change protocol: explicit user instruction required
+
+  O1 — explicit radius-three modulus certificate
+    Construct rational A >= 0 and delta > 0 with
+      ||zetaOne'(s)|| <= A
+      delta <= ||zetaOne(s)||
+    for every |s-3/2|=3, then set C=A/delta.
+
+  O2 — effective center transport and finite Taylor remainder
+    Prove
+      ||D^n P_reg(1/2)|| <= 3*n!*C/2^(n+1)
+    and an explicit rationally bounded finite Taylor tail R_{n,M}(C).
+
+  O3 — explicit actual normalized-moment enclosures
+    Construct rational a_n and epsilon_n >= 0 with
+      |actualNormalizedMoment(n)-a_n| <= epsilon_n,
+    including all prime, archimedean, coordinate, truncation, and
+    actualKappa normalization errors.
+
+  O4 — uniform post-W9 Bernstein contraction
+    For the explicit enclosure D from O3, prove
+      forall N>=9, Window(N) -> StrongPNTWindowFit(D,N+1),
+    equivalently StrongPNTBernsteinContraction D.
+
+  closure:
+    O4 -> ActualMomentEnergyStepFromNine <-> RiemannHypothesis
+
+  non-substitution rules:
+    abstract existence of C does not close O1;
+    HasSum without finite remainder does not close O2;
+    symbolic identities without interval radii do not close O3;
+    W10 alone does not close O4.
 
 STATUS
+  O1: OPEN
+  O2: OPEN; B-tier candidate derivation exists
+  O3: OPEN
+  O4: OPEN
   source radius-three disk and conditional Cauchy bound: A-tier PASS
   target compactness/modulus facade: PREPARED; external compile unavailable
-  existence of unspecified C alone: INSUFFICIENT FOR RH
   target-side submodule/facade compile: UNVERIFIED; runner unavailable
   local Lean/Lake execution: not performed
   WITNESS_ADMISSION=OPEN
