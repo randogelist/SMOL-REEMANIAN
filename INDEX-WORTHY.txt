@@ -1,4 +1,4 @@
-SMOL-REEMANIAN — VERIFIED SOURCE-PROVENANCE AND CI REGISTER
+SMOL-REEMANIAN — VERIFIED SOURCE-PROVENANCE, CI, AND CERTIFICATE-CHAIN REGISTER
 
 SOURCE OF TRUTH
   repository: randogelist/Smoll-Reemanian
@@ -25,6 +25,51 @@ NATIVE SOURCE CUTOUT
   source files: 168
   stages: 108 spectral/foundation; 56 project/root; 4 audit/admission
 
+CERTIFICATE-FIRST MIGRATION BRANCH
+  branch: codex/certificate-to-rh-theorem-chain
+  exact migrated W9 seed: W9Certificate/Actual.lean
+  exact migrated energy bridge: SmollReemanian/ActualMomentEnergyWindow.lean
+  exact migrated Strong-PNT caller: SmollReemanian/StrongPNTWindowHarness.lean
+  exact migrated packet schedule: SmollReemanian/StrongPNTRationalDiscreteSchedule.lean
+  compact facade: SmollReemanian/CertificateToRH.lean
+  exact-type surface: SmollReemanian/CertificateToRHTypes.lean
+  axiom-audit surface: SmollReemanian/CertificateToRHAudit.lean
+  chain documentation: CERTIFICATE_TO_RH_CHAIN.md
+  source identities: MIGRATION_MANIFEST.json
+
+LOAD-BEARING ENDPOINTS
+  W9Certificate.actualVariation_eq_one
+  SmollReemanian.actualMomentEnergyWindow_through_nine
+  SmollReemanian.ACTUAL_MOMENT_ENERGY_STEP_FROM_NINE_IFF_NATIVE_RH
+  SmollReemanian.nativeRH_of_strongPNTBernsteinContraction
+  SmollReemanian.nativeRH_of_discreteSoundRationalMassPackets
+
+CHAIN
+  W9 finite actual-row certificate
+    -> cap-one energy window through degree nine
+    -> ActualMomentEnergyStepFromNine
+    <-> literal Mathlib RiemannHypothesis
+  alternative callers:
+    StrongPNTBernsteinContraction -> successor -> RH
+    DiscreteSoundRationalMassPackets -> cofinal variation -> RH
+
+MIGRATION STATUS
+  exact source-body migration: PASS
+  target import closure: INCOMPLETE
+  target external compilation: UNVERIFIED, runner unavailable
+  target exact-type compilation: UNVERIFIED
+  target axiom audit: UNVERIFIED
+  local Lean/Lake execution: forbidden and not performed
+
+FIRST MISSING DIRECT IMPORTS
+  W9Certificate.Arithmetic
+  W9Certificate.Imported.AnchorHeight
+  AngularMaster.LowHeightGeometry
+  RH_HilbertLimit.ZeroBudgetCandidate
+  SmollReemanian.BernsteinMomentBridge
+  SmollReemanian.BernsteinUniformEnergyCriterion
+  SmollReemanian.StrongPNTRationalMassPacket
+
 TARGET REPOSITORY MATERIAL
   PROVENANCE.json: exact source/run/artifact/toolchain identities
   verified/original-paths.txt: complete sorted 168-source inventory
@@ -40,7 +85,7 @@ CONTINUOUS INTEGRATION
           package identity; pinned action SHAs; fail-closed proof-status markers
   external artifact access required: no
   Lean or Lake execution: no
-  status: CONFIGURED_PENDING_EXTERNAL_RUN
+  status: CONFIGURED, EXTERNAL RUNNER UNAVAILABLE
 
 EXACT SNAPSHOT REPLAY
   workflow: .github/workflows/import-verified-snapshot.yml
@@ -53,29 +98,16 @@ EXACT SNAPSHOT REPLAY
   tamper rejection: required
   status: CONFIGURED_REQUIRES_SECRET_AND_RUNNER
 
-INDEPENDENT NON-LEAN CHECK
-  result: PASS
-  files: 168
-  stage counts: 108,56,4
-  package SHA-256: 90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a
-  tamper rejection: PASS
-  interpretation: transport integrity only, not a replacement kernel proof
-
-PRIOR TARGET-SIDE EXTERNAL EXECUTION
-  run 45065114970, attempts 1 and 2: no runner; steps=null
-  run 45065461952: no runner; steps=null
-  run 45065579979 on ubuntu-latest: no runner; steps=null
-  checkout/download/verification commands executed: none
-  interpretation: external runner-allocation obstruction, not package rejection
-
 SCOPE BOUNDARY
-  This repository preserves verified provenance and fail-closed CI gates.
+  This repository preserves verified provenance and migrates exact theorem source.
   It does not execute Lean locally, erase theorem premises, or create a new proof.
+  TARGET_IMPORT_CLOSURE=INCOMPLETE
   WITNESS_ADMISSION=OPEN
   RH_PROVED=false
 
 OPEN MATHEMATICAL INPUTS
+  explicit StrongPNTBernsteinContraction or equivalent all-window fit;
+  uniform sound rational packet generator;
   explicit RegularizedPrimeSphereBoundThree constant;
   effective finite center/theta transport remainder;
-  uniform cofinal certificate generator;
   argument-free accepted native RH witness.
