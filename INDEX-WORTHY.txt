@@ -1,113 +1,43 @@
-SMOL-REEMANIAN — VERIFIED SOURCE-PROVENANCE, CI, AND CERTIFICATE-CHAIN REGISTER
+SMOL-REEMANIAN — CLOSEST CERTIFICATE-TO-RH REGISTER
 
-SOURCE OF TRUTH
+SOURCE IDENTITY
   repository: randogelist/Smoll-Reemanian
   commit: d8004021983f45e22c4f1cc45e0bee8e8e665780
-  tree: 10c1c769bf4f8cfc9d010fdfeb683b89616e1b52
+  source tree: 10c1c769bf4f8cfc9d010fdfeb683b89616e1b52
+  successful Lean run: 45016846802
+  Lean: 4.33.0
+  Mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
+  authenticated source files: 168
 
-EXTERNAL LEAN EVIDENCE
-  run: 45016846802
-  artifact: 14752268047
-  artifact SHA-256: fcc57c458bdfbe750f28289092d3ebd262fe4d22ca592807edfa78fc1d435a4e
-  source inventory: 164 modules
-  foundation: PASS, 108 reused
-  support: PASS, 9 compiled + 155 reused
-  strong theorem audit: PASS, 53 targets, standard-only axioms
-  witness admission: OPEN
-  RH proved: false
+TARGET TOPOLOGY
+  active branch: main
+  exact full source closure: verified-source Git submodule
+  target facade: SMOL/ClosestToRH.lean
+  exact-type surface: SMOL/ClosestToRHTypes.lean
+  axiom surface: SMOL/ClosestToRHAudit.lean
 
-NATIVE SOURCE CUTOUT
-  run: 45016846792
-  artifact: 14752281135
-  artifact name: smoll-native-cutout-d8004021983f45e22c4f1cc45e0bee8e8e665780-1
-  artifact SHA-256: 797695178bd81f1eb8e98c311e45d9337e6a80f2d230d8397f38fbaf9c2bd8aa
-  package SHA-256: 90fa612666530287750bddbcbc4539182512f5648d8e563e98fd89275054ca7a
-  source files: 168
-  stages: 108 spectral/foundation; 56 project/root; 4 audit/admission
-
-CERTIFICATE-FIRST MIGRATION BRANCH
-  branch: codex/certificate-to-rh-theorem-chain
-  exact migrated W9 seed: W9Certificate/Actual.lean
-  exact migrated energy bridge: SmollReemanian/ActualMomentEnergyWindow.lean
-  exact migrated Strong-PNT caller: SmollReemanian/StrongPNTWindowHarness.lean
-  exact migrated packet schedule: SmollReemanian/StrongPNTRationalDiscreteSchedule.lean
-  compact facade: SmollReemanian/CertificateToRH.lean
-  exact-type surface: SmollReemanian/CertificateToRHTypes.lean
-  axiom-audit surface: SmollReemanian/CertificateToRHAudit.lean
-  chain documentation: CERTIFICATE_TO_RH_CHAIN.md
-  source identities: MIGRATION_MANIFEST.json
-
-LOAD-BEARING ENDPOINTS
+LOAD-BEARING CHAIN
   W9Certificate.actualVariation_eq_one
+    N <= 9 -> actualVariation N = 1
   SmollReemanian.actualMomentEnergyWindow_through_nine
+    N <= 9 -> ActualMomentEnergyWindow N
   SmollReemanian.ACTUAL_MOMENT_ENERGY_STEP_FROM_NINE_IFF_NATIVE_RH
+    ActualMomentEnergyStepFromNine <-> RiemannHypothesis
   SmollReemanian.nativeRH_of_strongPNTBernsteinContraction
+    StrongPNTBernsteinContraction D -> RiemannHypothesis
   SmollReemanian.nativeRH_of_discreteSoundRationalMassPackets
+    DiscreteSoundRationalMassPackets -> RiemannHypothesis
 
-CHAIN
-  W9 finite actual-row certificate
-    -> cap-one energy window through degree nine
-    -> ActualMomentEnergyStepFromNine
-    <-> literal Mathlib RiemannHypothesis
-  alternative callers:
-    StrongPNTBernsteinContraction -> successor -> RH
-    DiscreteSoundRationalMassPackets -> cofinal variation -> RH
+CLOSEST REMAINING INPUTS
+  1. Construct StrongPNTBernsteinContraction D for an actual moment enclosure.
+  2. Or construct DiscreteSoundRationalMassPackets: one separately sound,
+     accepted rational mass packet at every positive integer precision.
+  3. Admit an argument-free candidate only after exact compilation and
+     standard-only transitive axiom audit.
 
-MIGRATION STATUS
-  exact source-body migration: PASS
-  target import closure: INCOMPLETE
-  target external compilation: UNVERIFIED, runner unavailable
-  target exact-type compilation: UNVERIFIED
-  target axiom audit: UNVERIFIED
-  local Lean/Lake execution: forbidden and not performed
-
-FIRST MISSING DIRECT IMPORTS
-  W9Certificate.Arithmetic
-  W9Certificate.Imported.AnchorHeight
-  AngularMaster.LowHeightGeometry
-  RH_HilbertLimit.ZeroBudgetCandidate
-  SmollReemanian.BernsteinMomentBridge
-  SmollReemanian.BernsteinUniformEnergyCriterion
-  SmollReemanian.StrongPNTRationalMassPacket
-
-TARGET REPOSITORY MATERIAL
-  PROVENANCE.json: exact source/run/artifact/toolchain identities
-  verified/original-paths.txt: complete sorted 168-source inventory
-  verified/lean-cutout.sha256: expected package digest
-  tools/verify_snapshot.py: independent nested-package and source verifier
-  tools/check_repository.py: fail-closed provenance/inventory/workflow checker
-  CI.md: CI operation and secret contract
-
-CONTINUOUS INTEGRATION
-  automatic workflow: .github/workflows/ci.yml
-  triggers: push to main; pull_request; workflow_dispatch
-  checks: Python syntax; provenance; 168-source inventory; 108,56,4 stage split;
-          package identity; pinned action SHAs; fail-closed proof-status markers
-  external artifact access required: no
-  Lean or Lake execution: no
-  status: CONFIGURED, EXTERNAL RUNNER UNAVAILABLE
-
-EXACT SNAPSHOT REPLAY
-  workflow: .github/workflows/import-verified-snapshot.yml
-  trigger: workflow_dispatch
-  required secret: SMOLL_SOURCE_TOKEN
-  source repository: randogelist/Smoll-Reemanian
-  pinned source run: 45016846792
-  pinned artifact name: smoll-native-cutout-d8004021983f45e22c4f1cc45e0bee8e8e665780-1
-  reconstruction target: 168 Lean sources
-  tamper rejection: required
-  status: CONFIGURED_REQUIRES_SECRET_AND_RUNNER
-
-SCOPE BOUNDARY
-  This repository preserves verified provenance and migrates exact theorem source.
-  It does not execute Lean locally, erase theorem premises, or create a new proof.
-  TARGET_IMPORT_CLOSURE=INCOMPLETE
+STATUS
+  source-side compile and 53-entrypoint audit: PASS at pinned commit
+  target-side submodule/facade compile: UNVERIFIED; runner unavailable
+  local Lean/Lake execution: not performed
   WITNESS_ADMISSION=OPEN
   RH_PROVED=false
-
-OPEN MATHEMATICAL INPUTS
-  explicit StrongPNTBernsteinContraction or equivalent all-window fit;
-  uniform sound rational packet generator;
-  explicit RegularizedPrimeSphereBoundThree constant;
-  effective finite center/theta transport remainder;
-  argument-free accepted native RH witness.

@@ -1,0 +1,3 @@
+[submodule "verified-source"]
+	path = verified-source
+	url = ../Smoll-Reemanian.git

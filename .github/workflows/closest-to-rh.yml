@@ -1,0 +1,137 @@
+name: Closest-to-RH Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".gitmodules"
+      - "verified-source"
+      - "AWPIRH"
+      - "AngularMaster"
+      - "RH_HilbertLimit"
+      - "RiemannHypothesis"
+      - "W9Certificate"
+      - "SmollReemanian"
+      - "SmollReemanian.lean"
+      - "OriginTrace.lean"
+      - "SMOL/**"
+      - "SMOL.lean"
+      - "lakefile.toml"
+      - "lake-manifest.json"
+      - "lean-toolchain"
+      - ".github/workflows/closest-to-rh.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smol-closest-to-rh-main
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Compile exact source closure and compact RH facade
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      SMOLL_EXTERNAL_CI: "1"
+      LEAN_NUM_THREADS: "2"
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      ELAN_ARCHIVE_SIZE: "4985879"
+      ELAN_ARCHIVE_SHA256: "f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b"
+      LEAN_BINARY_SHA256: "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require private-source checkout token
+        env:
+          SOURCE_TOKEN: ${{ secrets.SMOLL_SOURCE_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -n "${SOURCE_TOKEN}" || {
+            echo "::error::SMOLL_SOURCE_TOKEN is required to check out the pinned private source submodule."
+            exit 1
+          }
+
+      - name: Check out main and pinned source closure
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          submodules: recursive
+          token: ${{ secrets.SMOLL_SOURCE_TOKEN }}
+
+      - name: Validate exact submodule and symlink topology
+        run: |
+          set -euo pipefail
+          mkdir -p ci-results
+          test "$(git -C verified-source rev-parse HEAD)" = \
+            "d8004021983f45e22c4f1cc45e0bee8e8e665780"
+          git -C verified-source diff --exit-code
+          python3 - <<'PY' | tee ci-results/topology.log
+          from pathlib import Path
+
+          expected = {
+              "AWPIRH": "verified-source/AWPIRH",
+              "AngularMaster": "verified-source/AngularMaster",
+              "RH_HilbertLimit": "verified-source/RH_HilbertLimit",
+              "RiemannHypothesis": "verified-source/RiemannHypothesis",
+              "W9Certificate": "verified-source/W9Certificate",
+              "SmollReemanian": "verified-source/SmollReemanian",
+              "ci": "verified-source/ci",
+              "candidates": "verified-source/candidates",
+              "OriginTrace.lean": "verified-source/OriginTrace.lean",
+              "SmollReemanian.lean": "verified-source/SmollReemanian.lean",
+          }
+          for path, target in expected.items():
+              p = Path(path)
+              if not p.is_symlink() or p.readlink().as_posix() != target:
+                  raise SystemExit(f"invalid source link {path}: {p.readlink() if p.is_symlink() else 'not-a-symlink'}")
+          print("SMOL_SOURCE_TOPOLOGY=PASS LINKS=10 SOURCE=d8004021983f45e22c4f1cc45e0bee8e8e665780")
+          PY
+
+      - name: Install exact Lean 4.33.0 compiler
+        run: |
+          set -euo pipefail
+          bootstrap_dir="$(mktemp -d)"
+          curl --fail --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz \
+            --output "$bootstrap_dir/elan.tar.gz"
+          test "$(stat -c %s "$bootstrap_dir/elan.tar.gz")" = "$ELAN_ARCHIVE_SIZE"
+          printf '%s  %s\n' "$ELAN_ARCHIVE_SHA256" "$bootstrap_dir/elan.tar.gz" | sha256sum --check -
+          tar -xzf "$bootstrap_dir/elan.tar.gz" -C "$bootstrap_dir"
+          "$bootstrap_dir/elan-init" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ci-results/lean-version.txt
+          lean_binary="$(lean --print-prefix)/bin/lean"
+          printf '%s  %s\n' "$LEAN_BINARY_SHA256" "$lean_binary" | sha256sum --check -
+
+      - name: Materialize exact dependencies
+        run: |
+          set -euo pipefail
+          lake env lean --version | tee ci-results/materialize.log
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+          lake exe cache get 2>&1 | tee ci-results/mathlib-cache.log
+          git diff --exit-code -- lake-manifest.json lean-toolchain lakefile.toml
+
+      - name: Compile exact upstream root and target facade
+        run: |
+          set -euo pipefail
+          lake build SmollReemanian SMOL 2>&1 | tee ci-results/build.log
+          lake env lean SMOL/ClosestToRHTypes.lean 2>&1 | tee ci-results/types.log
+          lake env lean SMOL/ClosestToRHAudit.lean 2>&1 | tee ci-results/axioms.log
+          ! grep -F "sorryAx" ci-results/axioms.log
+          ! grep -F "RH_PROVED=true" README.md GPT.txt INDEX-WORTHY.txt
+          echo "SMOL_CLOSEST_TO_RH=PASS SOURCE=d8004021983f45e22c4f1cc45e0bee8e8e665780"
+
+      - name: Retain exact-head evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: smol-closest-to-rh-${{ github.sha }}-${{ github.run_attempt }}
+          path: ci-results/
+          if-no-files-found: warn
+          retention-days: 90
