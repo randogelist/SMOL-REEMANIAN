@@ -32,6 +32,41 @@ STAGE3=4    audit/admission sources
 
 `PROVENANCE.json` pins the source commit, toolchain, successful runs, artifact identifiers, package digest, and theorem/audit counts. `verified/original-paths.txt` pins the complete 168-source inventory. `tools/verify_snapshot.py` checks the nested `SMOLL3PKG1` / `SMOLLSRC1` framing, source hashes, stage partition, reconstruction, and tamper rejection once the exact cutout artifact is available.
 
+## Certificate-first theorem migration
+
+Branch `codex/certificate-to-rh-theorem-chain` begins the source migration from the verified snapshot with the load-bearing theorem spine rather than the full historical tree.
+
+Exact source files already migrated:
+
+```text
+W9Certificate/Actual.lean
+SmollReemanian/ActualMomentEnergyWindow.lean
+SmollReemanian/StrongPNTWindowHarness.lean
+SmollReemanian/StrongPNTRationalDiscreteSchedule.lean
+```
+
+Compact facade and future regression/audit entrypoints:
+
+```text
+SmollReemanian/CertificateToRH.lean
+SmollReemanian/CertificateToRHTypes.lean
+SmollReemanian/CertificateToRHAudit.lean
+```
+
+The theorem spine is:
+
+```text
+W9 actual variation = 1 through degree 9
+  -> W9 moment-energy window at degree 9
+  -> all-degree energy successor <=> RH
+  -> Strong-PNT contraction gives the successor
+  -> discrete sound rational packet schedule gives RH
+```
+
+See [`CERTIFICATE_TO_RH_CHAIN.md`](CERTIFICATE_TO_RH_CHAIN.md) and [`MIGRATION_MANIFEST.json`](MIGRATION_MANIFEST.json).
+
+The migrated theorem bodies are exact copies from the externally verified source commit. Their complete transitive import closure has not yet been migrated, so the target branch is not yet independently compilable. No target-side A-tier status is claimed until exact source-matched external compilation and axiom auditing succeed.
+
 ## Continuous integration
 
 Two fail-closed workflows are installed:
@@ -78,6 +113,8 @@ No attempt reached checkout or package verification. The new self-contained repo
 This repository records and transports verified provenance. It does **not** erase theorem premises, manufacture a new Lean proof, or claim the Riemann hypothesis.
 
 ```text
+TARGET_IMPORT_CLOSURE=INCOMPLETE
+TARGET_EXTERNAL_COMPILE=UNVERIFIED
 WITNESS_ADMISSION=OPEN
 RH_PROVED=false
 ```
